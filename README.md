@@ -296,6 +296,7 @@ children:
 |---|---|
 | `NumberStepper` | `{id}-decrement`, `{id}-value`, `{id}-increment` |
 | `SegmentedToggle` | `{id}-{option.value}` per segment |
+| `Tabs` | `{id}-{item.value}` per tab |
 | `PinInput` | `{id}-0` … `{id}-{length-1}` per digit cell |
 | `SelectInput` | `{id}-option-{value}`, `{id}-search` |
 | `AutoComplete` | `{id}-option-{index}` |

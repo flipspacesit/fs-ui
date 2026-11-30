@@ -1,6 +1,7 @@
 import React from "react";
 import { Stack, Box, Typography, SxProps, Theme } from "@mui/material";
 import { primary, neutral } from "../../theme/tokens/colors";
+import { type DataTestIdProps } from "../../constants";
 
 /** Visual style of the tab strip: boxed segments, rounded pills, an underline film-strip, or stacked folder tabs. */
 export type TabsVariant = "segmented" | "pill" | "underline" | "folder";
@@ -17,8 +18,11 @@ export interface TabItem {
   icon?: React.ReactNode;
 }
 
-/** Props for the `Tabs` component. */
-export interface TabsProps {
+/**
+ * Props for {@link Tabs}. `data-testid` lands on the root; each tab gets
+ * `{data-testid}-{item.value}`.
+ */
+export interface TabsProps extends DataTestIdProps {
   /** Ordered list of tabs to render. */
   items: TabItem[];
   /** `value` of the currently selected tab. */
@@ -69,6 +73,7 @@ export const Tabs: React.FC<TabsProps> = ({
   variant = "segmented",
   color = "slateBlue",
   sx = {},
+  "data-testid": dataTestId,
 }) => {
   const c = FILL[color];
   const isSel = (v: string) => v === value;
@@ -91,6 +96,7 @@ export const Tabs: React.FC<TabsProps> = ({
       <Stack
         direction="row"
         alignItems="center"
+        data-testid={dataTestId}
         sx={{
           border: `0.5px solid ${neutral.softSteel[400]}`,
           borderRadius: "60px",
@@ -116,6 +122,9 @@ export const Tabs: React.FC<TabsProps> = ({
               )}
               <Box
                 onClick={() => onChange(item.value)}
+                data-testid={
+                  dataTestId ? `${dataTestId}-${item.value}` : undefined
+                }
                 sx={{
                   display: "flex",
                   alignItems: "center",
@@ -149,6 +158,7 @@ export const Tabs: React.FC<TabsProps> = ({
       <Stack
         direction="row"
         alignItems="center"
+        data-testid={dataTestId}
         sx={{
           backgroundColor: "#e9eeff", // Primary/Blue/100 film-strip bar
           height: 32,
@@ -173,6 +183,9 @@ export const Tabs: React.FC<TabsProps> = ({
               )}
               <Box
                 onClick={() => onChange(item.value)}
+                data-testid={
+                  dataTestId ? `${dataTestId}-${item.value}` : undefined
+                }
                 sx={{
                   display: "flex",
                   alignItems: "center",
@@ -205,6 +218,7 @@ export const Tabs: React.FC<TabsProps> = ({
       direction="row"
       alignItems="flex-end"
       gap={folder ? "4px" : "8px"}
+      data-testid={dataTestId}
       sx={{ width: "fit-content", ...sx }}
     >
       {items.map((item) => {
@@ -213,6 +227,7 @@ export const Tabs: React.FC<TabsProps> = ({
           <Box
             key={item.value}
             onClick={() => onChange(item.value)}
+            data-testid={dataTestId ? `${dataTestId}-${item.value}` : undefined}
             sx={{
               display: "flex",
               alignItems: "center",

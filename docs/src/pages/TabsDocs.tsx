@@ -227,6 +227,12 @@ const [value, setValue] = useState('overview')
               default: "{}",
               description: "MUI sx overrides, merged last.",
             },
+            {
+              name: "data-testid",
+              type: "string",
+              description:
+                "Automation hook — `data-testid` on the root; each tab gets `{id}-{item.value}`. See Test IDs.",
+            },
           ]}
         />
       </DocSection>
