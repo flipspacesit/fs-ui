@@ -55,7 +55,7 @@ The name after the prefix is camelCase (`button-saveDraft`).
 
 **How a component in this library takes an id**
 
-The contract is in `README.md` → "Test IDs". It was checked against the 18 components it names when this section was written (version 2.11): sixteen were rendered, and `Dialog` and `SideModal`, which render nothing outside a browser, were read from the source. All agreed with it.
+The contract is in `README.md` → "Test IDs". It was checked against the 18 components it names when this section was written (version 2.11): sixteen were rendered, and `Dialog` and `SideModal`, which render nothing outside a browser, were read from the source. All agreed with it. `Tabs` joined it in 2.12.0 and was rendered in all four variants.
 
 - Declare the prop with `DataTestIdProps` (`src/constants`) and thread it explicitly: `withDataTestId` for `inputProps`, `withDataTestIdSlot` for `slotProps.input` (`Checkbox`, `RadioButton`, `Switch`). Prop interfaces are closed and TypeScript does not check hyphenated JSX attributes, so an id passed to a component that does not declare the prop compiles and renders nothing.
 - Put the bare id on exactly one element: the `<input>` of a single-input control, the root of a composite (`NumberStepper`, `PinInput`, `FileUpload`), the paper of a modal (`Dialog`, `ModalLayout`, `SideModal`, through `PaperProps`).

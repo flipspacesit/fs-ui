@@ -64,6 +64,11 @@ const TARGETS: TargetRow[] = [
     children: "{id}-{option.value} (each segment)",
   },
   {
+    component: "Tabs",
+    target: "root",
+    children: "{id}-{item.value} (each tab)",
+  },
+  {
     component: "MonthYearPicker",
     target: "root",
     children: "{id}-mode-{month|quarter|year}, {id}-period-{key}",
@@ -380,10 +385,10 @@ const VendorField = ({
           </Typography>
           <Typography variant="body2" color="text.secondary">
             • Suffixed child ids are derived from your value, so keep ids
-            URL-safe and stable. For <code>SelectInput</code> and{" "}
-            <code>SegmentedToggle</code> the suffix is the option{" "}
-            <code>value</code> (not the label), so it survives copy changes and
-            translation.
+            URL-safe and stable. For <code>SelectInput</code>,{" "}
+            <code>SegmentedToggle</code> and <code>Tabs</code> the suffix is the
+            option or tab <code>value</code> (not the label), so it survives
+            copy changes and translation.
           </Typography>
           <Typography variant="body2" color="text.secondary">
             • <code>Dropdown</code> and <code>SplitMenu</code> predate this prop
