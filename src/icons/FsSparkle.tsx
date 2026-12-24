@@ -1,4 +1,4 @@
-export function Sparkle({
+export function FsSparkle({
   size = 8,
   fill = "#F59E0B",
 }: {
