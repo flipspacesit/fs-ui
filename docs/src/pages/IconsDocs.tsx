@@ -127,6 +127,7 @@ const META: Record<string, Meta> = {
   NoDataIcon: { category: "Misc", description: "No data placeholder" },
   FillBulb: { category: "Misc", description: "Idea (filled)" },
   OutlineBulb: { category: "Misc", description: "Idea (outline)" },
+  Sparkle: { category: "Misc", description: "Sparkle / four-point star" },
   WrapText: { category: "Misc", description: "Wrap text" },
 };
 
