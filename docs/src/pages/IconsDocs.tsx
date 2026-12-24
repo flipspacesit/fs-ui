@@ -11,14 +11,7 @@ import { Download, CheckCircle, Warning, Info } from "../../../src";
 // from phosphorIconEntries (the full re-exported set), not hand-picked imports.
 import { Heart } from "../../../src";
 
-type Category =
-  | "Navigation"
-  | "Status"
-  | "Actions"
-  | "Finance"
-  | "Documents"
-  | "Misc"
-  | "Flags";
+type Category = "Navigation" | "Status" | "Actions" | "Finance" | "Documents" | "Misc" | "Flags";
 
 interface Meta {
   category: Category;
@@ -127,7 +120,7 @@ const META: Record<string, Meta> = {
   NoDataIcon: { category: "Misc", description: "No data placeholder" },
   FillBulb: { category: "Misc", description: "Idea (filled)" },
   OutlineBulb: { category: "Misc", description: "Idea (outline)" },
-  Sparkle: { category: "Misc", description: "Sparkle / four-point star" },
+  FsSparkle: { category: "Misc", description: "Sparkle / four-point star" },
   WrapText: { category: "Misc", description: "Wrap text" },
 };
 
@@ -158,7 +151,7 @@ const ALL_ICONS: IconEntry[] = iconEntries.map(({ name, Comp }) => ({
   description: META[name]?.description ?? name.replace(/([a-z])([A-Z])/g, "$1 $2"),
 }));
 
-const FLAG_COUNT = ALL_ICONS.filter((i) => i.category === "Flags").length;
+const FLAG_COUNT = ALL_ICONS.filter(i => i.category === "Flags").length;
 
 // The Flags category is large (~250) and some flags carry heavy coat-of-arms
 // SVGs, so — like the Phosphor gallery below — cap how many mount on first paint
@@ -166,14 +159,7 @@ const FLAG_COUNT = ALL_ICONS.filter((i) => i.category === "Flags").length;
 // small), so every flag stays reachable.
 const FLAG_PREVIEW = 60;
 
-const PHOSPHOR_WEIGHTS = [
-  "thin",
-  "light",
-  "regular",
-  "bold",
-  "fill",
-  "duotone",
-] as const;
+const PHOSPHOR_WEIGHTS = ["thin", "light", "regular", "bold", "fill", "duotone"] as const;
 
 const IconTile: React.FC<{ entry: IconEntry }> = ({ entry }) => {
   // Flags are rectangular (true national proportions) — pin their height and let
@@ -217,7 +203,13 @@ const IconTile: React.FC<{ entry: IconEntry }> = ({ entry }) => {
       </Box>
       <Box
         className="doc-mono"
-        sx={{ fontSize: 11, color: t.textMuted, textAlign: "center", wordBreak: "break-word", lineHeight: 1.3 }}
+        sx={{
+          fontSize: 11,
+          color: t.textMuted,
+          textAlign: "center",
+          wordBreak: "break-word",
+          lineHeight: 1.3,
+        }}
       >
         {entry.name}
       </Box>
@@ -225,25 +217,26 @@ const IconTile: React.FC<{ entry: IconEntry }> = ({ entry }) => {
   );
 };
 
-const IconsDocs: React.FC<{ iconQuery?: { term: string; nonce: number } }> = ({
-  iconQuery,
-}) => {
+const IconsDocs: React.FC<{ iconQuery?: { term: string; nonce: number } }> = ({ iconQuery }) => {
   const [q, setQ] = useState("");
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return ALL_ICONS;
     return ALL_ICONS.filter(
-      (i) => i.name.toLowerCase().includes(s) || i.description.toLowerCase().includes(s) || i.category.toLowerCase().includes(s)
+      i =>
+        i.name.toLowerCase().includes(s) ||
+        i.description.toLowerCase().includes(s) ||
+        i.category.toLowerCase().includes(s)
     );
   }, [q]);
 
   const groups = useMemo(
     () =>
-      CATEGORY_ORDER.map((c) => ({
+      CATEGORY_ORDER.map(c => ({
         category: c,
-        items: filtered.filter((i) => i.category === c),
-      })).filter((g) => g.items.length > 0),
+        items: filtered.filter(i => i.category === c),
+      })).filter(g => g.items.length > 0),
     [filtered]
   );
 
@@ -252,7 +245,7 @@ const IconsDocs: React.FC<{ iconQuery?: { term: string; nonce: number } }> = ({
   const phosphorMatches = useMemo(() => {
     const s = pq.trim().toLowerCase();
     return s
-      ? phosphorIconEntries.filter((i) => i.name.toLowerCase().includes(s))
+      ? phosphorIconEntries.filter(i => i.name.toLowerCase().includes(s))
       : phosphorIconEntries;
   }, [pq]);
   const phosphorShown = phosphorMatches.slice(0, pq.trim() ? 150 : 60);
@@ -261,15 +254,12 @@ const IconsDocs: React.FC<{ iconQuery?: { term: string; nonce: number } }> = ({
   // "adjust state during render" pattern, as CommandPalette does) rather than in
   // an effect, so it doesn't trip react-hooks/set-state-in-effect. Hand-authored
   // icons live in the Gallery (q); Phosphor icons in the Phosphor section (pq).
-  const [appliedIconNonce, setAppliedIconNonce] = useState<number | undefined>(
-    undefined
-  );
+  const [appliedIconNonce, setAppliedIconNonce] = useState<number | undefined>(undefined);
   if (iconQuery && iconQuery.nonce !== appliedIconNonce) {
     setAppliedIconNonce(iconQuery.nonce);
     const term = iconQuery.term.trim();
     if (term) {
-      if (ALL_ICONS.some((i) => i.name.toLowerCase() === term.toLowerCase()))
-        setQ(term);
+      if (ALL_ICONS.some(i => i.name.toLowerCase() === term.toLowerCase())) setQ(term);
       else setPq(term);
     }
   }
@@ -279,9 +269,7 @@ const IconsDocs: React.FC<{ iconQuery?: { term: string; nonce: number } }> = ({
   useEffect(() => {
     const term = iconQuery?.term?.trim();
     if (!term) return;
-    const inGallery = ALL_ICONS.some(
-      (i) => i.name.toLowerCase() === term.toLowerCase()
-    );
+    const inGallery = ALL_ICONS.some(i => i.name.toLowerCase() === term.toLowerCase());
     const handle = window.setTimeout(() => {
       document
         .getElementById(inGallery ? "gallery" : "phosphor-icons")
@@ -296,20 +284,18 @@ const IconsDocs: React.FC<{ iconQuery?: { term: string; nonce: number } }> = ({
         Icons
       </Typography>
       <Typography sx={{ fontSize: 18, lineHeight: 1.6, color: t.textMuted, mb: 4 }}>
-        {ALL_ICONS.length - FLAG_COUNT} hand-crafted design-system icons and{" "}
-        {FLAG_COUNT} country &amp; territory flags — plus the complete{" "}
-        {phosphorIconCount}-icon Phosphor set — all exported from the package
-        root. The gallery below is generated directly from the library's icon
-        exports, so it always matches what ships. Design-system icons accept{" "}
-        <code>size</code> and <code>fill</code> / <code>color</code>; flags accept{" "}
-        <code>size</code> and keep their true aspect ratio; Phosphor icons accept{" "}
-        <code>size</code>, <code>weight</code> and <code>color</code>.
+        {ALL_ICONS.length - FLAG_COUNT} hand-crafted design-system icons and {FLAG_COUNT} country
+        &amp; territory flags — plus the complete {phosphorIconCount}-icon Phosphor set — all
+        exported from the package root. The gallery below is generated directly from the library's
+        icon exports, so it always matches what ships. Design-system icons accept <code>size</code>{" "}
+        and <code>fill</code> / <code>color</code>; flags accept <code>size</code> and keep their
+        true aspect ratio; Phosphor icons accept <code>size</code>, <code>weight</code> and{" "}
+        <code>color</code>.
       </Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 4 }}>
-        Some glyphs ship in closely-related variants — e.g.{" "}
-        <code>CheckCircle</code> / <code>CheckCircle2</code>,{" "}
-        <code>ArrowDown</code> / <code>ArrowDown2</code>. Use the per-icon
-        descriptions below (and the search) to pick the exact one you want.
+        Some glyphs ship in closely-related variants — e.g. <code>CheckCircle</code> /{" "}
+        <code>CheckCircle2</code>, <code>ArrowDown</code> / <code>ArrowDown2</code>. Use the
+        per-icon descriptions below (and the search) to pick the exact one you want.
       </Typography>
 
       <DocSection title="Import" description="Import any icon by name from the package root.">
@@ -354,7 +340,7 @@ const IconsDocs: React.FC<{ iconQuery?: { term: string; nonce: number } }> = ({
                 gap: "12px",
               }}
             >
-              {phosphorShown.map((entry) => (
+              {phosphorShown.map(entry => (
                 <IconTile
                   key={entry.name}
                   entry={{ ...entry, category: "Misc", description: entry.name }}
@@ -363,8 +349,8 @@ const IconsDocs: React.FC<{ iconQuery?: { term: string; nonce: number } }> = ({
             </Box>
             <Typography sx={{ fontSize: 13, color: t.textMuted, mt: "16px" }}>
               Showing {phosphorShown.length} of {phosphorMatches.length}
-              {pq.trim() ? " matches" : " icons"} — every one is importable by name
-              from <code>@flipspacesit/fs-ui</code>. Full reference at{" "}
+              {pq.trim() ? " matches" : " icons"} — every one is importable by name from{" "}
+              <code>@flipspacesit/fs-ui</code>. Full reference at{" "}
               <a
                 href="https://phosphoricons.com"
                 target="_blank"
@@ -391,9 +377,20 @@ const IconsDocs: React.FC<{ iconQuery?: { term: string; nonce: number } }> = ({
 <Heart weight="fill" />
 <Heart weight="duotone" />`}
           preview={
-            <Box sx={{ display: "flex", gap: 28, alignItems: "center", flexWrap: "wrap", color: "#1b1c1e" }}>
-              {PHOSPHOR_WEIGHTS.map((w) => (
-                <Box key={w} sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
+            <Box
+              sx={{
+                display: "flex",
+                gap: 28,
+                alignItems: "center",
+                flexWrap: "wrap",
+                color: "#1b1c1e",
+              }}
+            >
+              {PHOSPHOR_WEIGHTS.map(w => (
+                <Box
+                  key={w}
+                  sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}
+                >
                   <Heart size={32} weight={w} color="#df2409" />
                   <Box sx={{ fontSize: 11, color: "#616161" }}>{w}</Box>
                 </Box>
@@ -413,24 +410,37 @@ const IconsDocs: React.FC<{ iconQuery?: { term: string; nonce: number } }> = ({
           <Box sx={{ fontSize: 14, color: t.textMuted, py: "24px" }}>No icons match “{q}”.</Box>
         )}
 
-        {groups.map((g) => {
+        {groups.map(g => {
           // Cap the heavy Flags group on first paint (no active search); other
           // categories are small and always render in full.
-          const capped =
-            !q.trim() && g.category === "Flags" && g.items.length > FLAG_PREVIEW;
+          const capped = !q.trim() && g.category === "Flags" && g.items.length > FLAG_PREVIEW;
           const shown = capped ? g.items.slice(0, FLAG_PREVIEW) : g.items;
           return (
             <Box key={g.category} sx={{ mb: "28px" }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: "8px", mb: "12px" }}>
-                <Box sx={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: t.textSubtle }}>
+                <Box
+                  sx={{
+                    fontSize: 12,
+                    fontWeight: 700,
+                    letterSpacing: "0.06em",
+                    textTransform: "uppercase",
+                    color: t.textSubtle,
+                  }}
+                >
                   {g.category}
                 </Box>
                 <Box className="doc-tnum" sx={{ fontSize: 11, color: t.textSubtle }}>
                   {g.items.length}
                 </Box>
               </Box>
-              <Box sx={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(116px, 1fr))", gap: "12px" }}>
-                {shown.map((entry) => (
+              <Box
+                sx={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(116px, 1fr))",
+                  gap: "12px",
+                }}
+              >
+                {shown.map(entry => (
                   <IconTile key={entry.name} entry={entry} />
                 ))}
               </Box>
@@ -452,8 +462,11 @@ const IconsDocs: React.FC<{ iconQuery?: { term: string; nonce: number } }> = ({
 <Download size={48} />`}
           preview={
             <Box sx={{ display: "flex", alignItems: "flex-end", gap: 32, color: "#1b1c1e" }}>
-              {[16, 24, 32, 48].map((s) => (
-                <Box key={s} sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
+              {[16, 24, 32, 48].map(s => (
+                <Box
+                  key={s}
+                  sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}
+                >
                   <Download size={s} />
                   <Box sx={{ fontSize: 11, color: "#616161" }}>{s}px</Box>
                 </Box>
@@ -484,9 +497,24 @@ const IconsDocs: React.FC<{ iconQuery?: { term: string; nonce: number } }> = ({
       <DocSection title="Props">
         <PropsTable
           props={[
-            { name: "size", type: "number | string", default: "14–24 (varies)", description: "Icon size in pixels." },
-            { name: "fill", type: "string", default: "varies by icon", description: "Fill color (CSS value). A few icons default to white for dark surfaces." },
-            { name: "color", type: "string", description: "Some icons expose `color` instead of `fill`." },
+            {
+              name: "size",
+              type: "number | string",
+              default: "14–24 (varies)",
+              description: "Icon size in pixels.",
+            },
+            {
+              name: "fill",
+              type: "string",
+              default: "varies by icon",
+              description:
+                "Fill color (CSS value). A few icons default to white for dark surfaces.",
+            },
+            {
+              name: "color",
+              type: "string",
+              description: "Some icons expose `color` instead of `fill`.",
+            },
           ]}
         />
       </DocSection>
