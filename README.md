@@ -270,6 +270,27 @@ import { HEIGHTS, FontSizeMap, ButtonBorderRadiusMap, Colors } from '@flipspaces
 // Colors: Common color tokens
 ```
 
+## AI Assistant pictures
+
+The AI Assistant (rAIna) logos and avatars ship as plain image files in `assets/ai-assistant/`, so every
+app shows the same ones. Import a file by its path; the app's bundler emits only the
+files it imports, and none of the component code comes with them.
+
+```tsx
+import aiAssistantWordmark from '@flipspacesit/fs-ui/assets/ai-assistant/aiAssistantWordmark.svg';
+import { AI_ASSISTANT_NAME } from '@flipspacesit/fs-ui/brand';
+
+<img src={aiAssistantWordmark} alt={AI_ASSISTANT_NAME} />
+```
+
+To add or replace a picture, change the file in `assets/ai-assistant/`. Renaming or removing one
+breaks the apps that import it. Two formats only: `.webp` for pictures, sized to about three times what
+the apps show, and `.svg` for small drawings made of shapes. An SVG exported from Figma with a photo
+inside is a picture: ship it as `.webp`.
+
+The name users see lives in `brand.js`. Import it from `@flipspacesit/fs-ui/brand`, never
+type it in an app and never import it from the main entry, which pulls in the components.
+
 ## Test IDs (`data-testid`)
 
 Every input control accepts a `data-testid` prop and renders it as a `data-testid` DOM

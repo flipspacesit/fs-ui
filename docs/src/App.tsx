@@ -46,6 +46,7 @@ import DataTableDocs from "./pages/DataTableDocs";
 import LoadingDocs from "./pages/LoadingDocs";
 import NotificationDocs from "./pages/NotificationDocs";
 import IconsDocs from "./pages/IconsDocs";
+import AIAssistantDocs from "./pages/AIAssistantDocs";
 import ConstantsDocs from "./pages/ConstantsDocs";
 import DialogDocs from "./pages/DialogDocs";
 import LoaderDocs from "./pages/LoaderDocs";
@@ -115,6 +116,7 @@ const pageComponents: Record<
   notification: NotificationDocs,
   "use-search-input": UseSearchInputDocs,
   icons: IconsDocs,
+  "ai-assistant": AIAssistantDocs,
   constants: ConstantsDocs,
   utils: UtilsDocs,
 };
