@@ -1,6 +1,6 @@
 {
   "name": "@flipspacesit/fs-ui",
-  "version": "2.14.0",
+  "version": "2.15.0",
   "description": "Flipspaces shared UI component library",
   "type": "module",
   "main": "./dist/fs-ui.cjs.js",
@@ -12,10 +12,18 @@
       "import": "./dist/fs-ui.es.js",
       "require": "./dist/fs-ui.cjs.js"
     },
-    "./styles": "./dist/style.css"
+    "./styles": "./dist/style.css",
+    "./brand": {
+      "types": "./brand.d.ts",
+      "default": "./brand.js"
+    },
+    "./assets/*": "./assets/*"
   },
   "files": [
-    "dist"
+    "dist",
+    "assets",
+    "brand.js",
+    "brand.d.ts"
   ],
   "sideEffects": [
     "**/*.css"

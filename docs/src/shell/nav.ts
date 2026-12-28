@@ -4,13 +4,14 @@ export interface MenuItem {
   category: string;
 }
 
-/** Category display order → drives the numbered chapter spine (01…05). */
+/** Category display order → drives the numbered chapter spine (01…06). */
 export const CATEGORIES = [
   "Introduction",
   "Foundation",
   "Components",
   "Hooks",
   "Utilities",
+  "Assets",
 ] as const;
 
 export const menuItems: MenuItem[] = [
@@ -63,6 +64,7 @@ export const menuItems: MenuItem[] = [
   { id: "icons", label: "Icons", category: "Utilities" },
   { id: "constants", label: "Constants", category: "Utilities" },
   { id: "utils", label: "Utility Functions", category: "Utilities" },
+  { id: "ai-assistant", label: "AI Assistant", category: "Assets" },
 ];
 
 /** Two-digit chapter numeral for a category. */
