@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 `@flipspacesit/fs-ui` — the Flipspaces shared React component library (MUI-based), published to GitHub Packages and consumed by every Flipspaces web frontend. The repo holds four things:
 
 - `src/` — the library. Everything public goes through the barrel `src/index.ts`.
-- `assets/` — image files shared by the apps (the AI Assistant logos and avatars). Published as they are, not built, and imported by path (`@flipspacesit/fs-ui/assets/ai-assistant/<file>`), never through the barrel: a library build would inline them into the JS as base64.
+- `assets/` — image files shared by the apps (the AI Assistant logos and avatars). Published as they are, not built, and imported by path (`@flipspacesit/fs-ui/assets/ai-assistant/<file>`), never through the barrel: a library build would inline them into the JS as base64. Pictures are `.webp`, sized to about three times what the apps show; `.svg` is only for small drawings made of shapes, never one with a photo inside.
 - `brand.js` + `brand.d.ts` — `AI_ASSISTANT_NAME`, the assistant's name as users see it. Published as they are and imported from `@flipspacesit/fs-ui/brand`, so the insights dashboard can use it without the component bundle.
 - `docs/` — a separate Vite app (own `package.json` and `node_modules`) that is the documentation site **and the only dev playground**. Deployed to GitHub Pages.
 

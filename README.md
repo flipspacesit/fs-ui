@@ -284,7 +284,9 @@ import { AI_ASSISTANT_NAME } from '@flipspacesit/fs-ui/brand';
 ```
 
 To add or replace a picture, change the file in `assets/ai-assistant/`. Renaming or removing one
-breaks the apps that import it.
+breaks the apps that import it. Two formats only: `.webp` for pictures, sized to about three times what
+the apps show, and `.svg` for small drawings made of shapes. An SVG exported from Figma with a photo
+inside is a picture: ship it as `.webp`.
 
 The name users see lives in `brand.js`. Import it from `@flipspacesit/fs-ui/brand`, never
 type it in an app and never import it from the main entry, which pulls in the components.

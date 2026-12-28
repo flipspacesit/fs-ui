@@ -6,7 +6,7 @@ import { t } from "../docTokens";
 
 // Read the folder itself so a file added under assets/ai-assistant shows up here
 // without a second list to keep in sync.
-const files = import.meta.glob("../../../assets/ai-assistant/*.{png,jpg,jpeg,webp,svg}", {
+const files = import.meta.glob("../../../assets/ai-assistant/*.{webp,svg}", {
   eager: true,
   import: "default",
 }) as Record<string, string>;
@@ -25,9 +25,11 @@ const AIAssistantDocs: React.FC = () => {
         AI Assistant
       </Typography>
       <Typography sx={{ fontSize: 18, lineHeight: 1.6, color: t.textMuted, mb: 4 }}>
-        The AI Assistant logos and avatars ship as plain image files in{" "}
-        <code>assets/ai-assistant/</code>. Import a file by its path; the gallery below
-        is generated from that folder, so it always matches what ships.
+        The AI Assistant logos and avatars ship as image files in{" "}
+        <code>assets/ai-assistant/</code>: pictures as <code>.webp</code>, and small
+        drawings made of shapes, such as the wordmarks, as <code>.svg</code>. Import a file
+        by its path; the gallery below is generated from that folder, so it always matches
+        what ships.
       </Typography>
 
       <DocSection
@@ -36,9 +38,11 @@ const AIAssistantDocs: React.FC = () => {
       >
         <CodeBlock
           code={`import aiAssistantWordmark from '@flipspacesit/fs-ui/assets/ai-assistant/aiAssistantWordmark.svg';
+import aiAssistantProfile from '@flipspacesit/fs-ui/assets/ai-assistant/aiAssistantProfile.webp';
 import { AI_ASSISTANT_NAME } from '@flipspacesit/fs-ui/brand';
 
-<img src={aiAssistantWordmark} alt={AI_ASSISTANT_NAME} />`}
+<img src={aiAssistantWordmark} alt={AI_ASSISTANT_NAME} />
+<img src={aiAssistantProfile} alt={AI_ASSISTANT_NAME} width={40} height={40} />`}
         />
       </DocSection>
 
